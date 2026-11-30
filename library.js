@@ -10,8 +10,11 @@ function Book(title, author, pages, read, id) {
   this.pages = pages;
   this.read = read;
   this.id = id; 
+
+  //generates an unique id for each book
   const newId = crypto.randomUUID();
-  
+
+  //Returns the values
   this.info = function () {
     const readStatus = this.read ? "already read" : "not read yet";
     return `${this.title} by ${this.author}, ${this.pages} pages, ${readStatus}, ${this.id}`;
@@ -19,7 +22,8 @@ function Book(title, author, pages, read, id) {
 }
 
 function addBookToLibrary(title, author, pages, read, id) {
-  // take params, create a book then store it in the array
+  //Creates a new book obj
   const newBook = new Book(title, author, pages, read, id);
+  //Puts it into the array
   myLibrary.push(newBook); 
 }
