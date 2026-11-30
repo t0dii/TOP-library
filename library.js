@@ -10,10 +10,7 @@ function Book(title, author, pages, read, id) {
   this.pages = pages;
   this.read = read;
   this.id = crypto.randomUUID();
-
-  //generates an unique id for each instance of book
-
-
+  
   //Returns the values
   this.info = function () {
     const readStatus = this.read ? "already read" : "not read yet";
