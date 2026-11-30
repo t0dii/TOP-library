@@ -9,10 +9,10 @@ function Book(title, author, pages, read, id) {
   this.author = author;
   this.pages = pages;
   this.read = read;
-  this.id = id;
+  this.id = crypto.randomUUID();
 
   //generates an unique id for each instance of book
-  const newId = crypto.randomUUID();
+
 
   //Returns the values
   this.info = function () {
@@ -31,18 +31,17 @@ function addBookToLibrary(title, author, pages, read, id) {
 function bookLoop() {
   //Loops through array and returns the book values into a page
   // Display the book into a card or table or whatever
-  const myLibrary = ['1984', 'George Orwell', 328, false];
-  myLibrary.forEach(i => {
-    let tr = document.createElement('tr');
-    Object.entries(i).forEach(value => {
-      let td = document.createElement('td');
-      td.innerHTML = value;
-      tr.appendChild(td);
-    });
-    table.appendChild(tr);
-  }); 
-  for (const element of myLibrary) {
-    console.log(element);
+  let table = document.getElementById('di-locations')
+  for (const i of myLibrary) { 
+    for (const prop in i) { 
+      if (Object.prototype.hasOwnProperty.call(i, prop) && typeof i[prop] != 'function') { 
+        var item = document.createElement("DIV"); 
+        item.classList.add(prop);
+        item.innerHTML = i[prop]; 
+        table.appendChild(item);
+      }
+    }
   }
 }
+addBookToLibrary('1984', 'George Orwell', 382, false);
 bookLoop();
