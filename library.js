@@ -1,4 +1,14 @@
 const myLibrary = [];
+//This is for showing the button
+const showBtn = document.getElementById("newBookButton"); 
+//This is for the form id
+const popUpForm = document.getElementById("popUpForm");
+//This is for dialog id
+const dialog = document.getElementById("newBookDialog"); 
+//For displaying the value after box closed
+const outputBox = document.querySelector("output");
+//Confirm button
+const confirmBtn = dialog.querySelector("#confirmBtn")
 
 function Book(title, author, pages, read, id) {
   //constructor
@@ -18,17 +28,21 @@ function Book(title, author, pages, read, id) {
   };
 }
 
-function addBookToLibrary(title, author, pages, read, id) {
-  //Creates a new book obj. Dont put this value into param
-  const newBook = new Book(title, author, pages, read, id);
+function addBookToLibrary(title, author, pages, read) {
+  //Creates a new book obj. 
+  const newBook = new Book(title, author, pages, read);
   //Puts it into the array
   myLibrary.push(newBook);
-}
 
+  console.log("Added:", newBook.info());
+  console.log("Library now:", myLibrary); 
+}
 function bookLoop() {
   //Loops through array and returns the book values into a page
   // Display the book into a card or table or whatever
-  let table = document.getElementById('di-locations')
+  let table = document.getElementById('book-list');
+  console.log("render target:", table);
+  table.innerHTML = '';
   for (const i of myLibrary) { 
     for (const prop in i) { 
       if (Object.prototype.hasOwnProperty.call(i, prop) && typeof i[prop] != 'function') { 
@@ -40,5 +54,25 @@ function bookLoop() {
     }
   }
 }
-addBookToLibrary('1984', 'George Orwell', 382, false);
+
+showBtn.addEventListener("click", () => {
+
+  dialog.showModal(); 
+}); 
+
+confirmBtn.addEventListener("click", (event) => {
+  event.preventDefault();
+  const title = dialog.querySelector("#title").value; 
+  const author = dialog.querySelector("#author").value; 
+  const pages = dialog.querySelector("#pages").value;
+  const read = dialog.querySelector("#readOption").checked;
+  
+  addBookToLibrary(title, author, pages, read);
+  bookLoop();
+  dialog.close(); 
+});
+
+dialog.addEventListener("close", () => {
+  outputBox.value = `${dialog.returnValue}`;
+})
 bookLoop();
