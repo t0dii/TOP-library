@@ -37,6 +37,7 @@ function addBookToLibrary(title, author, pages, read) {
   console.log("Added:", newBook.info());
   console.log("Library now:", myLibrary); 
 }
+
 function bookLoop() {
   //Loops through array and returns the book values into a page
   // Display the book into a card or table or whatever
@@ -51,8 +52,21 @@ function bookLoop() {
         table.appendChild(item);
       }
     }
+    
+    var remove = document.createElement('button'); 
+    remove.classList.add('remove');
+    remove.innerHTML = 'X';
+    remove.addEventListener('click', () => deleteButton(i.id)); 
+    table.appendChild(remove); 
   }
 }
+
+function deleteButton(id) { 
+  var index = myLibrary.findIndex((element) => element.id === id);  
+  myLibrary.splice(index, 1); 
+  bookLoop(); 
+}
+
 
 showBtn.addEventListener("click", () => {
 
