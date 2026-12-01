@@ -41,7 +41,6 @@ function bookLoop() {
   //Loops through array and returns the book values into a page
   // Display the book into a card or table or whatever
   let table = document.getElementById('book-list');
-  console.log("render target:", table);
   table.innerHTML = '';
   for (const i of myLibrary) { 
     for (const prop in i) { 
