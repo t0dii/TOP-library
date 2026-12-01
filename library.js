@@ -18,7 +18,7 @@ function Book(title, author, pages, read, id) {
   this.title = title;
   this.author = author;
   this.pages = pages;
-  this.read = read;
+  this.read = Boolean(read);
   this.id = crypto.randomUUID();
   
   //Returns the values
@@ -26,6 +26,10 @@ function Book(title, author, pages, read, id) {
     const readStatus = this.read ? "already read" : "not read yet";
     return `${this.title} by ${this.author}, ${this.pages} pages, ${readStatus}, ${this.id}`;
   };
+}
+
+Book.prototype.toggleStatus = function () { 
+  this.read = !this.read; 
 }
 
 function addBookToLibrary(title, author, pages, read) {
@@ -52,13 +56,24 @@ function bookLoop() {
         table.appendChild(item);
       }
     }
-    
+    //This is for the delete button
     var remove = document.createElement('button'); 
     remove.classList.add('remove');
     remove.innerHTML = 'X';
     remove.addEventListener('click', () => deleteButton(i.id)); 
     table.appendChild(remove); 
+
+    //This is for the status change button
+    var status = document.createElement("button"); 
+    status.textContent = 'change'; 
+    status.addEventListener('click', () => changeStatus(i.id));
+    table.appendChild(status);
   }
+}
+function changeStatus(id) { 
+  var findBook = myLibrary.find((element) => element.id === id);
+  findBook.toggleStatus();
+  bookLoop();
 }
 
 function deleteButton(id) { 
@@ -67,9 +82,7 @@ function deleteButton(id) {
   bookLoop(); 
 }
 
-
 showBtn.addEventListener("click", () => {
-
   dialog.showModal(); 
 }); 
 
